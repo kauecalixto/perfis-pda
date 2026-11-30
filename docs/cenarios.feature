@@ -22,3 +22,9 @@ Funcionalidade: Listagem de perfis de alunos da PDA
     Quando busco pelo nome "AR"
     Então vejo Carla
     E não vejo Ana nem Bruno
+
+  Cenário: Filtrar perfis que dominam todas as tecnologias pedidas
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando filtro por "python" e "react" ao mesmo tempo
+    Então vejo apenas Carla
+    E não vejo Bruno, que só tem Python
