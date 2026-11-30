@@ -46,4 +46,13 @@ describe("Listagem de perfis de alunos da PDA", () => {
   it("Cenário 6: contar perfis por tecnologia", () => {
     expect(contarPorTecnologia(perfis)).toEqual({ python: 2, react: 2, typescript: 1 });
   });
+
+  it("Cenário 7: nomes listados em ordem alfabética, mesmo com a entrada fora de ordem", () => {
+    const desordenados: Perfil[] = [
+      { nome: "Carla", tecnologias: ["Python"] },
+      { nome: "Ana", tecnologias: ["React"] },
+      { nome: "Bruno", tecnologias: ["Python"] },
+    ];
+    expect(listarNomes(desordenados)).toEqual(["Ana", "Bruno", "Carla"]);
+  });
 });

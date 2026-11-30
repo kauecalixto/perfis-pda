@@ -33,3 +33,8 @@ Funcionalidade: Listagem de perfis de alunos da PDA
     Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
     Quando peço a contagem de perfis por tecnologia
     Então Python tem 2, React tem 2 e TypeScript tem 1
+
+  Cenário: Nomes listados em ordem alfabética
+    Dado os perfis Carla, Ana e Bruno cadastrados nessa ordem
+    Quando listo os nomes
+    Então vejo Ana, Bruno e Carla, nessa ordem
