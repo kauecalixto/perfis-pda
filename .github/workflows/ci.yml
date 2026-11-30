@@ -68,3 +68,29 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm test
+
+  dependency-audit:
+    name: "Dependency check: vulnerabilidade conhecida (npm audit)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+      - run: npm ci
+      # Falha se houver vulnerabilidade high ou critical numa dependencia instalada.
+      - run: npm audit --audit-level=high
+
+  # So roda em PR: compara dependencias adicionadas contra a base.
+  dependency-review:
+    name: "Dependency check: revisao do PR (dependency-review-action)"
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high

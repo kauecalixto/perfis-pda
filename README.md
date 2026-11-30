@@ -4,6 +4,8 @@
 
 Listagem de perfis de alunos da PDA, com filtro por tecnologia.
 
+> **Origem do projeto:** este repositório foi criado durante a Semana 8 (verificadores), no lugar do projeto original da Semana 2, que não foi localizado. O histórico começa nessa data, de propósito. Detalhes em `docs/ENTREGA-SEMANA-8.md`.
+
 ## O problema, em palavras simples
 
 Quem procura um aluno da PDA para uma vaga ou um projeto hoje precisa abrir
