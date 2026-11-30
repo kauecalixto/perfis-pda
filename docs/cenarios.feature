@@ -16,3 +16,9 @@ Funcionalidade: Listagem de perfis de alunos da PDA
     Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
     Quando filtro pela tecnologia "Rust"
     Então a lista fica vazia
+
+  Cenário: Buscar perfil pelo nome
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando busco pelo nome "AR"
+    Então vejo Carla
+    E não vejo Ana nem Bruno

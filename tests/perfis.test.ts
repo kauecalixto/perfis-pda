@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filtrarPorTecnologia, listarNomes, type Perfil } from "../src/perfis.js";
+import { buscarPorNome, filtrarPorTecnologia, listarNomes, type Perfil } from "../src/perfis.js";
 
 const perfis: Perfil[] = [
   { nome: "Ana", tecnologias: ["TypeScript", "React"] },
@@ -21,5 +21,12 @@ describe("Listagem de perfis de alunos da PDA", () => {
 
   it("Cenário 3: tecnologia sem nenhum perfil", () => {
     expect(filtrarPorTecnologia(perfis, "Rust")).toEqual([]);
+  });
+
+  it("Cenário 4: buscar perfil pelo nome", () => {
+    const nomes = listarNomes(buscarPorNome(perfis, "AR"));
+    expect(nomes).toEqual(["Carla"]);
+    expect(nomes).not.toContain("Ana");
+    expect(nomes).not.toContain("Bruno");
   });
 });
