@@ -34,3 +34,13 @@ export function filtrarPorTodasTecnologias(perfis: Perfil[], tecnologias: string
     return alvos.every((alvo) => dominadas.includes(alvo));
   });
 }
+
+export function contarPorTecnologia(perfis: Perfil[]): Record<string, number> {
+  const contagem: Record<string, number> = {};
+  for (const perfil of perfis) {
+    for (const tecnologia of new Set(perfil.tecnologias.map(normalizar))) {
+      contagem[tecnologia] = (contagem[tecnologia] ?? 0) + 1;
+    }
+  }
+  return contagem;
+}
