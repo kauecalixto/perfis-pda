@@ -1,0 +1,18 @@
+# language: pt
+Funcionalidade: Listagem de perfis de alunos da PDA
+
+  Cenário: Filtrar perfis por tecnologia
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando filtro pela tecnologia "Python"
+    Então vejo Bruno e Carla
+    E não vejo Ana
+
+  Cenário: Filtro sem diferenciar maiúsculas e espaços
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando filtro pela tecnologia "  react "
+    Então vejo Ana e Carla
+
+  Cenário: Tecnologia sem nenhum perfil
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando filtro pela tecnologia "Rust"
+    Então a lista fica vazia
