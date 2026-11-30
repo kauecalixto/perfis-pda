@@ -26,3 +26,11 @@ function contem(texto: string, trecho: string): boolean {
 export function buscarPorNome(perfis: Perfil[], trecho: string): Perfil[] {
   return perfis.filter((perfil) => contem(perfil.nome, trecho));
 }
+
+export function filtrarPorTodasTecnologias(perfis: Perfil[], tecnologias: string[]): Perfil[] {
+  const alvos = tecnologias.map(normalizar);
+  return perfis.filter((perfil) => {
+    const dominadas = perfil.tecnologias.map(normalizar);
+    return alvos.every((alvo) => dominadas.includes(alvo));
+  });
+}
