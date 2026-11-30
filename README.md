@@ -1,5 +1,7 @@
 # perfis-pda
 
+[![CI](https://github.com/kauecalixto/perfis-pda/actions/workflows/ci.yml/badge.svg)](https://github.com/kauecalixto/perfis-pda/actions/workflows/ci.yml)
+
 Listagem de perfis de alunos da PDA, com filtro por tecnologia.
 
 ## O problema, em palavras simples
@@ -23,3 +25,30 @@ npm test
 
 Os 3 cenários (Gherkin, em português) estão em `docs/cenarios.feature`. Cada um
 tem um teste automatizado com o mesmo nome em `tests/perfis.test.ts`.
+
+## Continuous Integration
+
+Quatro verificadores protegem a branch `main`:
+
+| Verificador | Comando | O que checa |
+|---|---|---|
+| Lint | `npm run lint` | ESLint + typescript-eslint em `src` e `tests` |
+| Type check | `npm run typecheck` | `tsc --noEmit`, tipagem estrita |
+| Build | `npm run build` | compilação real para `dist/` |
+| Test | `npm test` | Vitest: um teste por cenário de `docs/cenarios.feature` |
+
+**Rodar localmente:** `npm ci` e depois os quatro comandos acima. Todos saem com
+código diferente de zero quando falham.
+
+**GitHub Actions:** o workflow `.github/workflows/ci.yml` roda em todo `push` e
+em todo `pull_request` para `main`, com `npm ci` (lockfile), Node 24 e permissão
+mínima (`contents: read`), sem secrets. Cada verificador é um job, e Build e Test
+só rodam depois de Lint e Type check passarem.
+
+**Proteção da branch:** o ruleset `proteger-main` (repositório público, plano
+gratuito) exige PR para entrar na `main` e exige que `Lint`, `Type check`,
+`Build` e `Test` estejam verdes. Push direto na `main` é recusado, e um PR com
+verificador reprovado fica com o merge bloqueado.
+
+**Onde ver os resultados:** aba [Actions](https://github.com/kauecalixto/perfis-pda/actions)
+e a lista de checks de cada PR. Em Settings → Rules → Rulesets fica a proteção.
