@@ -19,7 +19,10 @@ export function listarNomes(perfis: Perfil[]): string[] {
   return perfis.map((perfil) => perfil.nome).sort((a, b) => a.localeCompare(b, "pt-BR"));
 }
 
+function contem(texto: string, trecho: string): boolean {
+  return normalizar(texto).includes(normalizar(trecho));
+}
+
 export function buscarPorNome(perfis: Perfil[], trecho: string): Perfil[] {
-  const alvo = normalizar(trecho);
-  return perfis.filter((perfil) => normalizar(perfil.nome).includes(alvo));
+  return perfis.filter((perfil) => contem(perfil.nome, trecho));
 }
