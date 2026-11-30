@@ -28,3 +28,8 @@ Funcionalidade: Listagem de perfis de alunos da PDA
     Quando filtro por "python" e "react" ao mesmo tempo
     Então vejo apenas Carla
     E não vejo Bruno, que só tem Python
+
+  Cenário: Contar perfis por tecnologia
+    Dado os perfis Ana (TypeScript, React), Bruno (Python) e Carla (Python, React)
+    Quando peço a contagem de perfis por tecnologia
+    Então Python tem 2, React tem 2 e TypeScript tem 1
